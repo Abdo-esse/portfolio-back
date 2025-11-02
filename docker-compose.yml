@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+  # --- BACKEND ---
+  api:
+    build: .
+    container_name: portfolio-backend
+    restart: always
+    ports:
+      - "${PORT}:${PORT}"
+    env_file:
+      - .env
+    depends_on:
+      - mongo
+      - minio
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+  # --- MONGODB ---
+  mongo:
+    image: mongo:${MONGO_VERSION}
+    container_name: portfolio-mongo
+    restart: always
+    ports:
+      - "${MONGO_PORT}:${MONGO_PORT}"
+    volumes:
+      - mongo_data:/data/db
+
+  # --- MONGO EXPRESS ---
+  mongo-express:
+    image: mongo-express:${MONGO_EXPRESS_VERSION}
+    container_name: portfolio-mongo-express
+    restart: always
+    ports:
+      - "${MONGO_EXPRESS_PORT}:${MONGO_EXPRESS_PORT}"
+    env_file:
+      - .env
+    depends_on:
+      - mongo
+
+  # --- MINIO ---
+  minio:
+    image: minio/minio:${MINIO_VERSION}
+    container_name: portfolio-minio
+    restart: always
+    ports:
+      - "${MINIO_API_PORT}:${MINIO_API_PORT}"
+      - "${MINIO_CONSOLE_PORT}:${MINIO_CONSOLE_PORT}"
+    env_file:
+      - .env
+    command: server /data --console-address ":${MINIO_CONSOLE_PORT}"
+    volumes:
+      - minio_data:/data
+
+volumes:
+  mongo_data:
+  minio_data:
