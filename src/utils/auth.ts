@@ -4,7 +4,7 @@ import { Request } from 'express';
 
 
 export const generateToken = (user: IUser) => {
-  return jwt.sign({ id: user._id, username: user.username }, process.env.JWT_SECRET!, {
+  return jwt.sign({ id: user._id, username: user.username, role: user.role, email: user.email }, process.env.JWT_SECRET!, {
     expiresIn: '7d',
   });
 };

@@ -14,7 +14,7 @@ async function seedAdmin() {
     username: 'admin',
     password: 'admin123',
     role: 'admin',
-    email: 'admin@portfolio.com',
+    email: 'admin@portfolio.com'
   });
 
   await admin.save();

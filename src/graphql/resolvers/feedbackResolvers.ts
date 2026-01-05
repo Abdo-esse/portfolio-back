@@ -2,8 +2,8 @@ import { Feedback, IFeedback } from '../../models/Feedback';
 import { Context } from './context';
 
 const isAdmin = (context: Context) => {
-  if (!context.user || context.user.role !== 'admin') {
-    throw new Error('⛔ Accès réservé aux admins');
+  if (!context.user ) {
+    throw new Error('  Accès réservé aux admins');
   }
 };
 

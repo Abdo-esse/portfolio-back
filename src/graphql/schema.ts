@@ -86,6 +86,7 @@ export const typeDefs = gql`
     name: String!
     email: String
     message: String!
+    starNumber: Int
     createdAt: String!
   }
 
@@ -139,8 +140,8 @@ export const typeDefs = gql`
     updateArticle(id: ID!, title: String, content: String): Article!
     deleteArticle(id: ID!): Boolean!
 
-    createFeedback(name: String!, email: String, message: String!): Feedback!
-    updateFeedback(id: ID!, name: String, email: String, message: String): Feedback!
+    createFeedback(name: String!, email: String, message: String!, starNumber: Int): Feedback!
+    updateFeedback(id: ID!, name: String, email: String, message: String, starNumber: Int): Feedback!
     deleteFeedback(id: ID!): Boolean!
   }
 `;
